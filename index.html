@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FLAC 批量转换 MP3</title>
+<link rel="stylesheet" href="styles.css">
+
+  <link rel="icon" href="data:,">
+</head>
+<body>
+<main>
+<header>
+  <span class="pill">本地浏览器处理 · 无需上传音频</span>
+  <h1>FLAC 批量转换 MP3</h1>
+  <p>批量导入 FLAC，转换后自动整理为 ZIP。尽可能保留专辑封面、歌名、歌手、专辑、曲目号及内嵌歌词。</p>
+</header>
+<section class="panel">
+  <div class="drop" id="drop">
+    <div style="font-size:30px">♫</div>
+    <strong>拖放 FLAC 文件到这里</strong>
+    <div class="muted">也可以选择多个文件，支持批量转换</div>
+    <div style="margin-top:16px"><button type="button" id="pick">选择 FLAC 文件</button></div>
+    <input id="files" type="file" accept=".flac,audio/flac" multiple hidden>
+  </div>
+  <div class="options">
+    <label>MP3 音质　
+      <select id="quality"><option value="320k">320 kbps（高音质）</option><option value="256k">256 kbps</option><option value="192k" selected>192 kbps（推荐）</option><option value="128k">128 kbps</option></select>
+    </label>
+    <label><input type="checkbox" id="keepFolders" checked> ZIP 中保留原文件夹结构</label>
+  </div>
+  <div class="filelist" id="filelist"></div>
+</section>
+<section class="panel">
+  <div class="row">
+    <button id="convert" disabled>开始转换并打包 ZIP</button>
+    <button id="clear" class="secondary" disabled>清空列表</button>
+    <span class="status" id="overall">等待添加文件</span>
+  </div>
+  <div class="bar"><i id="overallBar"></i></div>
+  <p class="note">首次使用需要加载 FFmpeg 转码核心（约数十 MB），请保持网络连接。转换在本机浏览器内完成，文件不会上传到服务器。大批量或超大文件可能占用较多内存，建议分批处理。</p>
+</section>
+<section class="panel">
+  <strong>处理记录</strong>
+  <div class="log" id="log">准备就绪。</div>
+</section>
+<footer class="note">说明：FLAC 中的 Vorbis Comments、内嵌图片会被读取并写入 MP3 的 ID3 标签；歌词写入 USLT 标签。若源文件没有封面或歌词，对应信息不会凭空生成。不同播放器对歌词标签的显示支持可能不同。</footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

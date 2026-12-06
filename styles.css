@@ -1,0 +1,17 @@
+:root{font-family:Inter,"Microsoft YaHei",system-ui,sans-serif;color:#eaf0f8;background:#0c1220}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#1b3150 0,transparent 42%),#0c1220}
+main{width:min(980px,calc(100% - 32px));margin:42px auto}
+header{margin-bottom:26px}h1{font-size:clamp(26px,4vw,38px);margin:0 0 9px;letter-spacing:-.5px}header p,.muted{color:#9eacc0;line-height:1.65}
+.panel{background:#131d2e;border:1px solid #26364d;border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 14px 40px #0002}
+.drop{border:1.5px dashed #49617e;border-radius:14px;padding:34px 18px;text-align:center;background:#101a2a;cursor:pointer;transition:.2s}
+.drop.drag{border-color:#71b7ff;background:#142943}.drop strong{display:block;font-size:18px;margin:8px}
+button,.filebtn{border:0;border-radius:10px;padding:11px 16px;background:#3b8df4;color:white;font-weight:650;cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}.secondary{background:#263950;color:#dce9f8}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.row>*{flex:0 0 auto}
+.options{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;color:#c4d0df;font-size:14px}
+select{background:#0d1726;color:#eaf0f8;border:1px solid #3a4c65;border-radius:8px;padding:9px}
+.filelist{margin-top:16px;display:grid;gap:8px}.file{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;background:#0f1928;border:1px solid #24354b;border-radius:10px;padding:11px 13px;font-size:14px}
+.file small{display:block;color:#8fa1b8;margin-top:4px}.status{color:#9bb0c8;font-size:13px}.bar{height:6px;background:#27384d;border-radius:10px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;width:0;background:#54a7ff;transition:width .2s}
+.log{font:12px/1.6 ui-monospace,monospace;color:#a9bad0;background:#0b1421;border-radius:10px;padding:12px;max-height:160px;overflow:auto;white-space:pre-wrap}
+.note{font-size:13px;color:#91a3ba;line-height:1.7}.pill{font-size:12px;color:#a9d4ff;background:#1b3858;padding:4px 8px;border-radius:99px}
+@media(max-width:600px){main{margin:24px auto}.panel{padding:16px}.file{grid-template-columns:1fr}.row button{flex:1}}
