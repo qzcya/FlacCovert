@@ -1,11 +1,10 @@
-import { FFmpeg } from 'https://unpkg.com/@ffmpeg/ffmpeg@0.12.10/dist/esm/index.js';
-import { toBlobURL } from 'https://unpkg.com/@ffmpeg/util@0.12.1/dist/esm/index.js';
-import JSZip from 'https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm';
+import { FFmpeg } from './vendor/ffmpeg/esm/index.js';
+const JSZip = window.JSZip;
 
 const $ = id => document.getElementById(id);
 const ffmpeg = new FFmpeg();
 let loaded = false, queue = [], busy = false;
-const log = msg => { $('log').textContent += '\\n' + msg; $('log').scrollTop = $('log').scrollHeight; };
+const log = msg => { $('log').textContent += '\n' + msg; $('log').scrollTop = $('log').scrollHeight; };
 const fmt = n => n < 1024*1024 ? (n/1024).toFixed(0)+' KB' : (n/1024/1024).toFixed(1)+' MB';
 function refresh(){
   $('filelist').innerHTML = '';
@@ -26,26 +25,42 @@ function addFiles(files){
     queue.push({file,state:'等待转换',result:null,error:null});existing.add(key);
   }refresh();
 }
-$('pick').onclick=()=> $('files').click();
-$('files').onchange=e=>{addFiles(e.target.files);e.target.value='';};
-$('drop').onclick=e=>{if(e.target.id!=='pick')$('files').click();};
-$('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('drag');};
-$('drop').ondragleave=()=> $('drop').classList.remove('drag');
-$('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('drag');addFiles(e.dataTransfer.files);};
+const fileInput=$('files');
+const dropZone=$('drop');
+fileInput.addEventListener('change', e => {
+  addFiles(e.currentTarget.files);
+  e.currentTarget.value='';
+});
+for (const eventName of ['dragenter','dragover']) {
+  dropZone.addEventListener(eventName, e => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.dataTransfer) e.dataTransfer.dropEffect='copy';
+    dropZone.classList.add('drag');
+  });
+}
+for (const eventName of ['dragleave','dragend']) {
+  dropZone.addEventListener(eventName, e => {
+    e.preventDefault();
+    dropZone.classList.remove('drag');
+  });
+}
+dropZone.addEventListener('drop', e => {
+  e.preventDefault();
+  e.stopPropagation();
+  dropZone.classList.remove('drag');
+  if (e.dataTransfer?.files?.length) addFiles(e.dataTransfer.files);
+});
 $('clear').onclick=()=>{queue=[];refresh();$('overall').textContent='等待添加文件';$('overallBar').style.width='0%';};
 
 async function loadEngine(){
   if(loaded)return;
   $('overall').textContent='正在加载转换核心…';
-  const base='https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd';
-  const workerBase='https://unpkg.com/@ffmpeg/ffmpeg@0.12.10/dist/esm';
-  // 将 CDN 上的 worker.js 也转换为本地 Blob URL，避免 file:// 页面
-  // (origin = null) 直接跨域创建 Worker 时触发 SecurityError。
-  const [coreURL, wasmURL, workerURL] = await Promise.all([
-    toBlobURL(base+'/ffmpeg-core.js','text/javascript'),
-    toBlobURL(base+'/ffmpeg-core.wasm','application/wasm'),
-    toBlobURL(workerBase+'/worker.js','text/javascript')
-  ]);
+  // 所有运行时资源均从项目本地加载，不再请求 CDN。
+  // 请先运行 prepare-vendor.bat 生成 vendor 目录中的依赖文件。
+  const coreURL = new URL('./vendor/ffmpeg/core/ffmpeg-core.js', import.meta.url).href;
+  const wasmURL = new URL('./vendor/ffmpeg/core/ffmpeg-core.wasm', import.meta.url).href;
+  const workerURL = new URL('./vendor/ffmpeg/esm/worker.js', import.meta.url).href;
   await ffmpeg.load({coreURL, wasmURL, workerURL});
   loaded=true;log('FFmpeg 转换核心加载完成。');
 }

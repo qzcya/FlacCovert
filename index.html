@@ -16,13 +16,13 @@
   <p>批量导入 FLAC，转换后自动整理为 ZIP。尽可能保留专辑封面、歌名、歌手、专辑、曲目号及内嵌歌词。</p>
 </header>
 <section class="panel">
-  <div class="drop" id="drop">
+  <label class="drop" id="drop" for="files">
     <div style="font-size:30px">♫</div>
     <strong>拖放 FLAC 文件到这里</strong>
-    <div class="muted">也可以选择多个文件，支持批量转换</div>
-    <div style="margin-top:16px"><button type="button" id="pick">选择 FLAC 文件</button></div>
-    <input id="files" type="file" accept=".flac,audio/flac" multiple hidden>
-  </div>
+    <div class="muted">也可以点击此区域选择多个文件</div>
+    <span class="picklike">选择 FLAC 文件</span>
+    <input id="files" class="file-input" type="file" accept=".flac,audio/flac" multiple>
+  </label>
   <div class="options">
     <label>MP3 音质　
       <select id="quality"><option value="320k">320 kbps（高音质）</option><option value="256k">256 kbps</option><option value="192k" selected>192 kbps（推荐）</option><option value="128k">128 kbps</option></select>
@@ -46,6 +46,7 @@
 </section>
 <footer class="note">说明：FLAC 中的 Vorbis Comments、内嵌图片会被读取并写入 MP3 的 ID3 标签；歌词写入 USLT 标签。若源文件没有封面或歌词，对应信息不会凭空生成。不同播放器对歌词标签的显示支持可能不同。</footer>
 </main>
+<script src="vendor/jszip.min.js"></script>
 <script type="module" src="app.js"></script>
 </body>
 </html>

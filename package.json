@@ -1,0 +1,10 @@
+{
+  "name": "flac-mp3-batch-converter",
+  "private": true,
+  "description": "Local browser FLAC to MP3 batch converter",
+  "devDependencies": {
+    "@ffmpeg/ffmpeg": "0.12.10",
+    "@ffmpeg/core": "0.12.6",
+    "jszip": "3.10.1"
+  }
+}
